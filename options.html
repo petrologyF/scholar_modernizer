@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholar Modernizer - Settings</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-color: #f8f9fa;
+      --surface-color: #ffffff;
+      --text-main: #202124;
+      --text-muted: #5f6368;
+      --border-color: #dadce0;
+      --border-active: #202124;
+      --hover-bg: #f1f3f4;
+      --btn-bg: #202124;
+      --btn-text: #ffffff;
+      --btn-hover: #3c4043;
+      --success-text: #188038;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .version-tag {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--border-active);
+      outline-offset: 2px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface-color);
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Redundant Checkbox */
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .checkbox-text {
+      flex: 1;
+    }
+
+    .checkbox-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .checkbox-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    /* Format List */
+    .format-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .format-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      background: var(--surface-color);
+    }
+
+    .format-item:hover {
+      background-color: var(--hover-bg);
+    }
+
+    .format-item.selected {
+      border-color: var(--border-active);
+      background-color: var(--hover-bg);
+    }
+
+    .format-item input[type="radio"] {
+      width: 15px;
+      height: 15px;
+      margin-right: 12px;
+      accent-color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .format-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .format-detail {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .status-msg {
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      color: var(--success-text);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .status-msg.show {
+      opacity: 1;
+    }
+
+    .save-btn {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--btn-bg);
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .save-btn:hover {
+      background-color: var(--btn-hover);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-row">
+        <h1>Scholar Modernizer</h1>
+        <span class="version-tag">v1.3.0</span>
+      </div>
+      <p class="subtitle">Academic Preferences & Display Options</p>
+    </header>
+
+    <!-- Display Options -->
+    <div class="card">
+      <div class="section-title">Display Options</div>
+      <label class="checkbox-label" for="hide-redundant-cb">
+        <input type="checkbox" id="hide-redundant-cb">
+        <div class="checkbox-text">
+          <div class="checkbox-title">Hide Redundant Links</div>
+          <div class="checkbox-desc">
+            When citations or PDF links are displayed in the right column, automatically hide duplicated "Cited by XXX" text from the left action bar and hide the original PDF sidebar.
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <!-- Default Citation Format -->
+    <div class="card">
+      <div class="section-title">Default Citation Format</div>
+      <p class="section-desc">Select the citation style copied to your clipboard when clicking [Copy ...].</p>
+      <div class="format-options" id="format-options">
+        <label class="format-item" for="fmt-bibtex">
+          <input type="radio" name="citationFormat" id="fmt-bibtex" value="BibTeX">
+          <span class="format-name">BibTeX</span>
+          <span class="format-detail">- LaTeX / Overleaf reference format</span>
+        </label>
+
+        <label class="format-item" for="fmt-apa">
+          <input type="radio" name="citationFormat" id="fmt-apa" value="APA">
+          <span class="format-name">APA</span>
+          <span class="format-detail">- Social sciences & psychology standard</span>
+        </label>
+
+        <label class="format-item" for="fmt-mla">
+          <input type="radio" name="citationFormat" id="fmt-mla" value="MLA">
+          <span class="format-name">MLA</span>
+          <span class="format-detail">- Humanities & literature standard</span>
+        </label>
+
+        <label class="format-item" for="fmt-chicago">
+          <input type="radio" name="citationFormat" id="fmt-chicago" value="Chicago">
+          <span class="format-name">Chicago</span>
+          <span class="format-detail">- History & book publication standard</span>
+        </label>
+
+        <label class="format-item" for="fmt-harvard">
+          <input type="radio" name="citationFormat" id="fmt-harvard" value="Harvard">
+          <span class="format-name">Harvard</span>
+          <span class="format-detail">- Author-date international standard</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="status-msg" id="status-msg">[ Saved ]</span>
+      <button id="save-btn" class="save-btn">Save Preferences</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

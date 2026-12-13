@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Scholar Modernizer",
+  "version": "1.3.0",
+  "description": "Unofficial. Minimalist document & database grid UI for Google Scholar with citations/year sorting and one-click citation export.",
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://scholar.google.com/scholar*",
+        "*://scholar.google.co.jp/scholar*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
